@@ -1,0 +1,18 @@
+# Generated figures and sweep output
+figures/
+scratch/out/
+*.csv
+!reference/*.csv
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store

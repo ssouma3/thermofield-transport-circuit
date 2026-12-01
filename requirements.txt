@@ -1,0 +1,22 @@
+# Core dependencies.  The code is written against the stable NumPy/SciPy API
+# and runs on a wide range of versions; the lower bounds below are the oldest
+# releases that were tested.
+numpy>=1.22
+scipy>=1.8
+matplotlib>=3.5
+pandas>=1.4
+
+# Required only by gate_level.py, which propagates the 16-qubit state vector.
+numba>=0.56
+
+# The reference values in reference/checkpoints.json, which verify.py checks
+# against, were produced with
+#
+#     Python 3.13.18
+#     numpy 2.5.3
+#     scipy 1.18.1
+#     matplotlib 3.11.2
+#     pandas 3.0.5
+#     numba 0.68.1
+#
+# Other versions reproduce them to the tolerance verify.py applies.

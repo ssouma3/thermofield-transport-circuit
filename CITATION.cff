@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+title: >-
+  Thermofield transport circuit: open nonequilibrium quantum transport as a
+  finite fermionic quantum circuit
+message: >-
+  If you use this software, please cite both the software and the
+  accompanying paper.
+type: software
+authors:
+  - family-names: Souma
+    given-names: Satofumi
+    affiliation: Kobe University
+    orcid: 'https://orcid.org/XXXX-XXXX-XXXX-XXXX'
+license: MIT
+repository-code: 'https://github.com/ssouma3/thermofield-transport-circuit'
+version: 1.0.0
+date-released: '2026-12-01'
+keywords:
+  - quantum transport
+  - nonequilibrium Green function
+  - thermofield dynamics
+  - quantum circuit
+  - open quantum system
+  - cryogenic CMOS
