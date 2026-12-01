@@ -1,5 +1,7 @@
 # Thermofield transport circuit
 
+[![DOI](https://zenodo.org/badge/github/1479122025.svg)](https://doi.org/10.5281/zenodo.24717273)
+
 Code and reference data for
 
 > **Open nonequilibrium quantum transport as a finite fermionic quantum circuit**
@@ -109,7 +111,10 @@ the correctness of the code and of all results reported.
 
 ## Citing
 
-See `CITATION.cff`. Please cite both the software and the accompanying paper.
+See `CITATION.cff`. Please cite both the software and the accompanying
+paper. The badge above carries the concept DOI, which always resolves to the
+latest release; to cite the exact code behind the published numbers, use the
+DOI of release v1.0.0.
 
 ## License
 
