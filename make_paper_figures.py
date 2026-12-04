@@ -65,7 +65,7 @@ MK = {"0.33": "o", "0.48": "s", "0.65": "^"}
 # ======================================================================
 # Fig. 1 (a)  schematic of the three layers
 # ======================================================================
-def fig1a(ax):
+def fig_construction(ax):
     ax.set_xlim(0, 11.2)
     ax.set_ylim(0, 9.0)
     ax.axis("off")
@@ -157,7 +157,9 @@ def fig1a(ax):
 # ======================================================================
 # Fig. 1 (b)  on-site energy and band edges versus gate voltage
 # ======================================================================
-def fig1b(ax):
+# Not used by the figures of the paper: the band edge against the gate
+# voltage is shown instead as panel (a) of Fig. 5, by fig_profile below.
+def fig_band_edge(ax):
     vg = np.linspace(0.0, 1.1, 400)
     onsite = -vg
     top = -vg + 2 * tch
@@ -395,7 +397,7 @@ def fig_blocks(axes):
     ax.set_title("(b) Position of the chemical potentials", **PANEL)
 
 
-def fig2a(ax):
+def fig_schemes_vs_M(ax):
     """The three schemes against the number of reservoir modes."""
     d = pd.read_csv(f"{HERE}/reference/circuit_vs_M.csv")
     for vg in ("0.33", "0.48", "0.65"):
@@ -432,7 +434,10 @@ def fig2a(ax):
               fontsize=8.0, ncol=2)
 
 
-def fig2b(ax):
+# Not used by the figures of the paper, which report the sampled
+# trajectories as numbers in the text.  Kept for a planned figure of the
+# finite-shot estimate against the exact fixed point.
+def fig_sampling(ax):
     """Sampled trajectories against the exact fixed point of the same gate
     sequence, for the sixteen-qubit configuration."""
     sm = pd.DataFrame(REF["sampling"])
@@ -457,7 +462,7 @@ def fig2b(ax):
 # ======================================================================
 # Fig. 3  error decomposition
 # ======================================================================
-def fig3a(ax):
+def fig_trotter_error(ax):
     d = pd.DataFrame(REF["trotter"])
     for vg in ("0.33", "0.48", "0.65"):
         s = d[np.isclose(d.Vg, float(vg))].sort_values("dt")
@@ -497,7 +502,7 @@ CLR = {16: "#4C1D95", 20: "#B5179E", 24: "#1F6FB2", 28: "#E07B00",
        40: "#0E7C6B", 140: "#5E8C1A"}
 
 
-def compute_fig3b():
+def compute_transfer_vs_M():
     vg = np.arange(0.20, 1.001, 0.02)
     negf = np.array([negf_current(v) for v in vg]) * UA
     res = {M: np.array([finite_reservoir_current(M, v) for v in vg]) * UA
@@ -505,7 +510,7 @@ def compute_fig3b():
     return vg, negf, res
 
 
-def fig3b(ax, data):
+def fig_transfer_vs_M(ax, data):
     vg, negf, res = data
     ax.semilogy(vg, negf, "-", lw=5.0, color="0.78", zorder=1,
                 label="(i) continuum NEGF")
@@ -574,7 +579,7 @@ def min_swing(vg, cur):
     return s[w].min()
 
 
-def compute_fig4():
+def compute_temperature():
     vg = np.arange(0.20, 1.001, 0.005)
     temps_shown = [300.0, 77.0, 4.0]
     iv = {T: np.array([negf_current(v, T=T) for v in vg]) * UA
@@ -593,7 +598,7 @@ TC = {300.0: "#D55E00", 77.0: "#009E73", 4.0: "#0072B2"}
 TD = {300.0: "-", 77.0: (0, (6, 2.5)), 4.0: (0, (1.4, 1.6))}
 
 
-def fig4a(ax, data):
+def fig_transfer_vs_T(ax, data):
     vg, temps_shown, iv, rv, *_ = data
     for T in temps_shown:
         ax.semilogy(vg, iv[T], ls=TD[T], color=TC[T], lw=1.8,
@@ -620,7 +625,7 @@ def fig4a(ax, data):
     ax.legend(handles=handles, loc="lower left", framealpha=0.92, fontsize=8.2)
 
 
-def fig4b(ax, data):
+def fig_swing_vs_T(ax, data):
     *_, temps_shown, temps, swing, swing_res = (
         data[0], data[1], data[4], data[5], data[6])
     line = np.logspace(np.log10(1.5), np.log10(420), 200)
@@ -664,7 +669,7 @@ def fit_peak(v, y, yerr=None):
     return float(pk), float(abs(x[-1] - x[0]) / 2)
 
 
-def fig5a(ax):
+def fig_interacting_idvg(ax):
     d = _resonance_frame()
     s = d[np.isclose(d.Vg, 0.65)].sort_values("Vnn")
     base = s[s.Vnn == 0.0]
@@ -728,7 +733,7 @@ def bias_window(Vg, Vmax=0.4, n=801):
     return cross(muR), cross(muL)
 
 
-def fig5b(ax):
+def fig_interacting_resonance(ax):
     d = _resonance_frame()
     vgs = sorted(d.Vg.unique())
     vline = np.linspace(min(vgs) - 0.02, max(vgs) + 0.02, 61)
@@ -846,7 +851,7 @@ def fig_register(ax):
     ax.set_title("(a) Qubit register", **PANEL)
 
 
-def fig_trotter(ax):
+def fig_trotter_cycle(ax):
     """One second-order symmetric Trotter cycle."""
     from matplotlib.patches import Rectangle as _Rect, FancyArrow
     ax.set_xlim(-0.3, 13.0)
@@ -948,15 +953,15 @@ def main():
         print("loaded cached panel data")
     else:
         print("computing ...")
-        d3b = compute_fig3b()
-        d4 = compute_fig4()
+        d3b = compute_transfer_vs_M()
+        d4 = compute_temperature()
         with open(cache, "wb") as fh:
             pickle.dump((d3b, d4), fh)
         print(f"  done in {time.time() - t0:.1f} s; "
               f"swing saturates at {d4[5][-1]:.2f} mV/dec")
 
     fig, ax = plt.subplots(figsize=(8.6, 5.0))
-    fig1a(ax)
+    fig_construction(ax)
     fig.savefig(f"{OUT}/fig1_construction.png", bbox_inches="tight")
     plt.close(fig)
 
@@ -975,20 +980,20 @@ def main():
     fig = plt.figure(figsize=(12.2, 5.6))
     gs = fig.add_gridspec(1, 2, width_ratios=[0.85, 1.15], wspace=0.02)
     fig_register(fig.add_subplot(gs[0, 0]))
-    fig_trotter(fig.add_subplot(gs[0, 1]))
+    fig_trotter_cycle(fig.add_subplot(gs[0, 1]))
     fig.savefig(f"{OUT}/fig4_circuit.png", bbox_inches="tight")
     plt.close(fig)
 
     fig, axes = plt.subplots(1, 2, figsize=(11.6, 4.6))
     fig_profile(axes[0])
-    fig3b(axes[1], d3b)
+    fig_transfer_vs_M(axes[1], d3b)
     axes[1].set_title("(b) Transfer characteristic", **PANEL)
     fig.tight_layout()
     fig.savefig(f"{OUT}/fig5_transfer.png")
     plt.close(fig)
 
     fig, axes = plt.subplots(1, 2, figsize=(11.6, 4.6))
-    fig2a(axes[0])
+    fig_schemes_vs_M(axes[0])
     fig_rules(axes[1])
     fig.tight_layout()
     fig.savefig(f"{OUT}/fig6_convergence.png")
@@ -1001,21 +1006,21 @@ def main():
     plt.close(fig)
 
     fig, axes = plt.subplots(1, 2, figsize=(11.6, 4.6))
-    fig4a(axes[0], d4)
-    fig4b(axes[1], d4)
+    fig_transfer_vs_T(axes[0], d4)
+    fig_swing_vs_T(axes[1], d4)
     fig.tight_layout()
     fig.savefig(f"{OUT}/fig8_temperature.png")
     plt.close(fig)
 
     fig, ax = plt.subplots(figsize=(6.6, 4.8))
-    fig3a(ax)
+    fig_trotter_error(ax)
     fig.tight_layout()
     fig.savefig(f"{OUT}/fig9_trotter.png")
     plt.close(fig)
 
     fig, axes = plt.subplots(1, 2, figsize=(11.6, 4.6))
-    fig5a(axes[0])
-    fig5b(axes[1])
+    fig_interacting_idvg(axes[0])
+    fig_interacting_resonance(axes[1])
     fig.tight_layout()
     fig.savefig(f"{OUT}/fig10_interacting.png")
     plt.close(fig)

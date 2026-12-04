@@ -45,21 +45,26 @@ should report six checks passed.
 Each script writes its output into `reference/`; `make_paper_figures.py` reads
 those files and draws the figures of the paper into `figures/paper/`.
 
-| Figure | Content | Produced by |
-|---|---|---|
-| 1 | the three schemes, drawn | `make_paper_figures.py` |
-| 2 | lead spectral density and the quadrature blocks | `make_paper_figures.py` |
-| 3 | star and chain geometry of one branch | `make_paper_figures.py` |
-| 4 | qubit register and one Trotter cycle | `make_paper_figures.py` |
-| 5 | on-site energy; transfer characteristic against *M* | `make_paper_figures.py` (computed in place) |
-| 6(a) | the three schemes against *M* | `circuit_vs_M.py` |
-| 6(b) | effect of the block structure | `rules_scan.py` |
-| 7 | channel length dependence | `blocks_and_length.py`, `circuit_length_points.py` |
-| 8(a) | transfer characteristic against temperature | `make_paper_figures.py` (computed in place) |
-| 8(b) | subthreshold swing against temperature, four channel lengths | `swing_vs_length.py` |
-| 9 | Trotter error against the time step | `gate_level.py --mode trotter` |
-| 10 | nearest-neighbor interaction, resonance out of the OFF state | `gate_level.py --mode resonance` |
-| Table I | qubit count against target accuracy | `resource_curve.py` |
+| Figure | Content | Data from | Drawn by |
+|---|---|---|---|
+| 1 | the three schemes, drawn | — | `fig_construction` |
+| 2 | lead spectral density and the quadrature blocks | — | `fig_blocks` |
+| 3 | star and chain geometry of one branch | — | `fig_star_chain` |
+| 4 | qubit register and one Trotter cycle | — | `fig_register`, `fig_trotter_cycle` |
+| 5(a) | on-site energy across the structure | — | `fig_profile` |
+| 5(b) | transfer characteristic against *M* | computed in place | `fig_transfer_vs_M` |
+| 6(a) | the three schemes against *M* | `circuit_vs_M.py` | `fig_schemes_vs_M` |
+| 6(b) | effect of the block structure | `rules_scan.py` | `fig_rules` |
+| 7 | channel length dependence | `blocks_and_length.py`, `circuit_length_points.py` | `fig_channel_length` |
+| 8(a) | transfer characteristic against temperature | computed in place | `fig_transfer_vs_T` |
+| 8(b) | subthreshold swing against temperature, four channel lengths | `swing_vs_length.py` | `fig_swing_vs_T` |
+| 9 | Trotter error against the time step | `gate_level.py --mode trotter` | `fig_trotter_error` |
+| 10 | nearest-neighbor interaction, resonance out of the OFF state | `gate_level.py --mode resonance` | `fig_interacting_idvg`, `fig_interacting_resonance` |
+| Table I | qubit count against target accuracy | `resource_curve.py` | — |
+
+The drawing functions live in `make_paper_figures.py` and are named after what
+they draw rather than after a figure number, so that reordering the figures of
+the paper does not leave the names wrong.
 
 The sampled-trajectory numbers quoted in Sec. III B 1 come from
 `gate_level.py --mode sampling`, and the per-cycle traces from
