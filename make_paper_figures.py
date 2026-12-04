@@ -63,7 +63,7 @@ MK = {"0.33": "o", "0.48": "s", "0.65": "^"}
 
 
 # ======================================================================
-# Fig. 1 (a)  schematic of the three layers
+# The construction: the three schemes, drawn
 # ======================================================================
 def fig_construction(ax):
     ax.set_xlim(0, 11.2)
@@ -155,7 +155,7 @@ def fig_construction(ax):
 
 
 # ======================================================================
-# Fig. 1 (b)  on-site energy and band edges versus gate voltage
+# Band edges against the gate voltage
 # ======================================================================
 # Not used by the figures of the paper: the band edge against the gate
 # voltage is shown instead as panel (a) of Fig. 5, by fig_profile below.
@@ -207,7 +207,7 @@ def fig_band_edge(ax):
 
 
 # ======================================================================
-# Fig. 2  agreement of the three layers
+# Star and chain geometry of one branch
 # ======================================================================
 def fig_star_chain(ax):
     """Star geometry before, and chain geometry after, the Lanczos step."""
@@ -397,6 +397,9 @@ def fig_blocks(axes):
     ax.set_title("(b) Position of the chemical potentials", **PANEL)
 
 
+# ======================================================================
+# The three schemes against the number of reservoir modes
+# ======================================================================
 def fig_schemes_vs_M(ax):
     """The three schemes against the number of reservoir modes."""
     d = pd.read_csv(f"{HERE}/reference/circuit_vs_M.csv")
@@ -434,6 +437,9 @@ def fig_schemes_vs_M(ax):
               fontsize=8.0, ncol=2)
 
 
+# ======================================================================
+# Sampled trajectories against the exact fixed point
+# ======================================================================
 # Not used by the figures of the paper, which report the sampled
 # trajectories as numbers in the text.  Kept for a planned figure of the
 # finite-shot estimate against the exact fixed point.
@@ -460,7 +466,7 @@ def fig_sampling(ax):
 
 
 # ======================================================================
-# Fig. 3  error decomposition
+# Trotter error, and the transfer characteristic against M
 # ======================================================================
 def fig_trotter_error(ax):
     d = pd.DataFrame(REF["trotter"])
@@ -528,7 +534,7 @@ def fig_transfer_vs_M(ax, data):
 
 
 # ======================================================================
-# Fig. 4  temperature dependence
+# Temperature dependence
 # ======================================================================
 def intervals_for_T(T, n_kT=16.0):
     """Block edges for temperature T.
@@ -650,7 +656,7 @@ def fig_swing_vs_T(ax, data):
 
 
 # ======================================================================
-# Fig. 5  interacting regime
+# The nearest-neighbor interaction
 # ======================================================================
 def _resonance_frame():
     return pd.DataFrame(REF["resonance"])
@@ -759,8 +765,9 @@ def fig_interacting_resonance(ax):
 
 
 # ======================================================================
-# ---------------------------------------------------------------- new figures
-
+# On-site energy, the register and the cycle, the block structure,
+# and the channel length
+# ======================================================================
 def fig_profile(ax):
     """On-site energy across the structure at the three operating points."""
     import tfd_core as TC
